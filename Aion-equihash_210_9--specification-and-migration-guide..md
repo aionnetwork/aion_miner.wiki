@@ -64,7 +64,7 @@ Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the
 
 In order to reduce the total amount of memory used the Equihash solver attempts to minimise the number of bytes stored at each step, excluding bytes processed in previous steps. Stored hashes are reduced in chunks of 4 bytes.
 
-The number of bytes remaining to be processed is shown in table 1. 
+The number of bytes remaining to be processed is shown in table 1, the hash bytes values at may be calculated by subtracting the total number of bytes processed from the total length of the hashed bytes. 
 
 **Table 1**
 
