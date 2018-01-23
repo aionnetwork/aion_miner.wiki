@@ -50,7 +50,9 @@ Digits 1 through 8 perform largely the same function and are grouped together. A
 
 ## Digit 9
 
-Digit 9 is the final step in producing candidate Equihash solutions. First pairs with collisions on the last RESTBITS are found. Next, collisions on the last DIGITBITS of each pair are found, if the final set of DIGITBIT collisions are found to be 0 a candidate solution has been found. Each candidate solution is then processed to ensure it meets all remaining Equihash conditions; as these conditions have not changed with the parameter change they will not be covered in depth within this document. The steps to process candidate solutions are largely unchanged from the original Tromp solver, though hash byte lengths have change the number of bytes processed in each validation step. One minor change to the validation procedure is in the final step verifying byte 27; as only the leading 2 bytes are included in the calculation bit shift operations are used to isolate these bits while the remaining 6 bits are discarded.  
+Digit 9 is the final step in producing candidate Equihash solutions. First pairs with collisions on the last RESTBITS are found. Next, collisions on the last DIGITBITS of each pair are found, if the final set of DIGITBIT collisions are found to be 0 a candidate solution has been found. Each candidate solution is then processed to ensure it meets all remaining Equihash conditions; as these conditions have not changed with the parameter change they will not be covered in depth within this document. The steps to process candidate solutions are largely unchanged from the original Tromp solver, though hash byte lengths have change the number of bytes processed in each validation step. 
+
+One minor change to the validation procedure is in the final step verifying byte 27; as only the leading 2 bits are included in the calculation bit shift operations are used to isolate these bits while the remaining 6 bits are discarded.  
 
 **Table 1**
 
