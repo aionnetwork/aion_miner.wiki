@@ -64,11 +64,16 @@ Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the
 
 In order to reduce the total amount of memory used the Equihash solver attempts to minimise the number of bytes stored at each step, excluding bytes processed in previous steps. Stored hashes are reduced in chunks of 4 bytes.
 
-The number of bytes remaining to be processed is shown in table 1, the hash bytes values at may be calculated by subtracting the total number of bytes processed from the total length of the hashed bytes. 
+The number of bytes remaining to be processed is shown in table 1, the hash bytes values at may be calculated by subtracting the total number of bytes processed after that step from the total length of the hashed bytes.
+
+Eg. Calculating Hash bytes for digit 1
+
+Referring to figure 1 the total number of bytes processed after digit 1 is 4; following the calculation 27-4= 23 bytes.
+
 
 **Table 1**
 
-| Digit | hash bytes |
+| Digit | Hash bytes |
 |-------|------------|
 | 0     | 26         |
 | 1     | 23         |
@@ -80,3 +85,27 @@ The number of bytes remaining to be processed is shown in table 1, the hash byte
 | 7     | 7          |
 | 8     | 5          |
 | 9     | 0          |
+
+# Solution Representation
+
+As with existing Equihash implementations the format of the solutions generated is an array of 2<sup>k</sup> integers representing the indices of the solution hashes. Solutions are encoded using the I2BS (Integer to Bit String) as with existing Equihash implementations however the increased size of the solution index also results in an increase in the encoded solution size. Existing implementations use 21 bits (2<sup>k+1</sup> possible index values) when representing each solution index saving 11 bits at each encoded integer ultimately resulting in an encoded size of 1344 bytes. The AION implementation also uses the I2BS encoding however 22 bits must be used to represent each integer, saving 10 bits per integer and resulting in an encoded solution size of 1408 bytes. The actual conversion process follows the existing Equihash solution conversion process and is not covered in detail within this document.
+
+# Summary of Values
+
+N = 210
+
+K = 9
+
+Personalization: "AION0PoW" + N + K (N & K in little endian byte order)
+
+DIGITBITS = 21
+
+BUCKBITS = 14
+
+RESTBITS = 7
+
+Header Length = 496 bytes
+
+Nonce Length = 32 bytes (Little endian byte order)
+
+Encoded Solution size: 1408 bytes
