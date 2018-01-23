@@ -40,4 +40,29 @@ Following the Tromp solver Equihash solver; the AION solver produces Equihash so
 
 Digit 0 is responsible for generating the hashes and produce solution indices and to perform the first bucket sort based on the first _BUCKBITS_.
 
-When generating hashes, a 64 bye hash is generate by the Blake2b hashing algorithm. Next the hashes are split into J byte segments L bytes long where ![equation](http://latex.codecogs.com/gif.latex?J%3D%5Cfrac%7B64%7D%7BL%7D) and ![equation](http://latex.codecogs.com/gif.latex?L%3D%5Cfrac%7BN+7%7D%7B8%7D). ** Calculations are performed using integer division.
+When generating hashes, a 64 bye hash is generate by the Blake2b hashing algorithm. Next the hashes are split into J byte segments L bytes long where ![equation](http://latex.codecogs.com/gif.latex?J%3D%5Cfrac%7B64%7D%7BL%7D) and ![equation](http://latex.codecogs.com/gif.latex?L%3D%5Cfrac%7BN+7%7D%7B8%7D). ** Calculations are performed using integer division. In the case of N=210 and K=9, generated 64 byte hashes are split into J=2 segments, each segment L=27 bytes long. 
+
+Generated hashes are then sorted into buckets based on the first _BUCKBIT_ bits; the actual number of bytes stored is determined by examining the number of bytes remaining to be processed. Table 1 shows the number of bytes to be stored at each step, subsequent sections explain how the tables values are calculated. 
+
+## Digit 1 - Digit 8
+
+Digits 1 through 8 perform largely the same function and are grouped together. At each of these steps, first the next set of hash collisions over the next _RESTBITS_ are found from the previous step. Next, pairs of hashing with colliding RESTBITS are XORed and sorted in buckets determined by the next BUCKBIT bits. The exact bits used at each step are shown in figure 1.
+
+## Digit 9
+
+Digit 9 is the final step in producing candidate Equihash solutions. First pairs with collisions on the last RESTBITS are found. Next, collisions on the last DIGITBITS of each pair are found, if the final set of DIGITBIT collisions are found to be 0 a candidate solution has been found. Each candidate solution is then processed to ensure it meets all remaining Equihash conditions; as these conditions have not changed with the parameter change they will not be covered in depth within this document. The steps to process candidate solutions are largely unchanged from the original Tromp solver, though hash byte lengths have change the number of bytes processed in each validation step. One minor change to the validation procedure is in the final step verifying byte 27; as only the leading 2 bytes are included in the calculation bit shift operations are used to isolate these bits while the remaining 6 bits are discarded.  
+
+**Table 1**
+
+| Digit | hash bytes |
+|-------|------------|
+| 0     | 26         |
+| 1     | 23         |
+| 2     | 20         |
+| 3     | 18         |
+| 4     | 15         |
+| 5     | 13         |
+| 6     | 10         |
+| 7     | 7          |
+| 8     | 5          |
+| 9     | 0          |
