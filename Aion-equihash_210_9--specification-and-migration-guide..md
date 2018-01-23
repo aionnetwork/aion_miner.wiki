@@ -14,7 +14,7 @@ The core challenge of Equihash is to find a complete binary tree of 2<sup>k</sup
 
 For each height subtree, the XOR of its 2i leaf hashes must start with i*n 0 bits. 
 
-The leftmost leaf if any left subtree is less than the leftmost leaf of the corresponding subtree. 
+The leftmost leaf of any left subtree is less than the leftmost leaf of the corresponding subtree. 
 
 This document serves as a migration and development guide detailing changes required to convert the Tromp solver to generate solutions to the AION PoW protocol. This document assumes a working knowledge of the Equihash algorithm as well as the Tromp Equihash solver. The reference implementation has been purposely left in a simplified and rather verbose state ensuring each algorithm step is clearly outlined.
 
