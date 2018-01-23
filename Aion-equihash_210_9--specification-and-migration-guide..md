@@ -56,9 +56,15 @@ One minor change to the validation procedure is in the final step verifying byte
 
 ## Hash Processing
 
-Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the asymmetry in processing of the 210,9 parameters, the bits to process in each step must be calculated individually. Figure 
+Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the asymmetry in processing of the 210,9 parameters, the bits to process in each step must be calculated individually. Figure 1 shows the bits to be processed at each step. The _prevbo_ parameter within the implementation tracks the starting byte to process at each step; thus following figure 1 the appropriate bitshift operations are applied to isolate and XOR _DIGITBITS_ at each step.
 
+ ![AION Hash Processing](https://github.com/aionnetwork/aion_miner/blob/master/docs/images/210_9_BitShift.png)**Figure 1**.
 
+## Hash Size
+
+In order to reduce the total amount of memory used the Equihash solver attempts to minimise the number of bytes stored at each step, excluding bytes processed in previous steps. Stored hashes are reduced in chunks of 4 bytes.
+
+The number of bytes remaining to be processed is shown in table 1. 
 
 **Table 1**
 
