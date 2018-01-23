@@ -54,6 +54,12 @@ Digit 9 is the final step in producing candidate Equihash solutions. First pairs
 
 One minor change to the validation procedure is in the final step verifying byte 27; as only the leading 2 bits are included in the calculation bit shift operations are used to isolate these bits while the remaining 6 bits are discarded.  
 
+## Hash Processing
+
+Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the asymmetry in processing of the 210,9 parameters, the bits to process in each step must be calculated individually. Figure 
+
+
+
 **Table 1**
 
 | Digit | hash bytes |
