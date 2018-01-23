@@ -18,10 +18,26 @@ The leftmost leaf if any left subtree is less than the leftmost leaf of the corr
 
 This document serves as a migration and development guide detailing changes required to convert the Tromp solver to generate solutions to the AION PoW protocol. This document assumes a working knowledge of the Equihash algorithm as well as the Tromp Equihash solver. The reference implementation has been purposely left in a simplified and rather verbose state ensuring each algorithm step is clearly outlined.
 
-# Parameters & Validation
+# Algorithmic Parameters
 
 The Equihash algorithm takes two integers N and K where N specifies the width in bits which must XOR to 0 while K specifies the number of steps in which the computation takes place. 
 
 In addition to Equihash algorithm parameters a personalization parameter is added to Blake2b. The personalization parameters ensures the digests computed are unique to AION. Given the same inputs to a non-AION Blake2b algorithm, the digests produced are guaranteed to be different. 
 
 The AION implementation of the Equihash algorithm uses parameters N = 210, K = 9, increasing the computational difficulty of the AION PoW as compared to popular existing Equihash implementations. One of the notable effects of changing to Equihash parameters is increased memory usage; at a minimum the amount of memory has been more than doubled from 144 MB to 300 MB based on some set of experimental parameters though the reference implementation uses over 500 MB. 
+
+The personalization parameter adds an additional layer of security by ensuring unrelated hash computations both within and outside of the AION kernel may not be used in the PoW process. 
+
+The personalization used in the current implementation is 16 bytes equal to **"AION0PoW" + N + K** where N and K are integers in little endian byte order. 
+
+# Equihash Solution Generation
+
+The Tromp Equihash solver uses a two-stage bucket sort during its solution generation process; the number of bits to be processed in each sort are defined by two variables; _RESTBITS_ and _BUCKBITS_. The values of _RESTBITS_ and _BUCKBITS_ must sum to _DIGITBITS_ where ![equation](http://latex.codecogs.com/gif.latex?DIGITBITS%3D%5Cfrac%7BN%7D%7BK+1%7D). This document presents algorithm details where BUCKBITS = 14 and RESTBITS = 7. 
+
+Following the Tromp solver Equihash solver; the AION solver produces Equihash solutions by processing digests in K+1 steps. These steps may be broken up into 3 primary groups referred to as “Digit X”. 
+
+## Digit 0:
+
+Digit 0 is responsible for generating the hashes and produce solution indices and to perform the first bucket sort based on the first _BUCKBITS_.
+
+When generating hashes, a 64 bye hash is generate by the Blake2b hashing algorithm. Next the hashes are split into J byte segments L bytes long where ![equation](http://latex.codecogs.com/gif.latex?J%3D%5Cfrac%7B64%7D%7BL%7D) and ![equation](http://latex.codecogs.com/gif.latex?L%3D%5Cfrac%7BN+7%7D%7B8%7D). ** Calculations are performed using integer division.
