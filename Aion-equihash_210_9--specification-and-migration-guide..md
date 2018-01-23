@@ -16,4 +16,12 @@ For each height subtree, the XOR of its 2i leaf hashes must start with i*n 0 b
 
 The leftmost leaf if any left subtree is less than the leftmost leaf of the corresponding subtree. 
 
-This document serves as a migration and development guide detailing changes required to convert the Tromp solver to generate solutions to the AION PoW protocol. This document assumes a working knowledge of the Equihash algorithm as well as the Tromp Equihash solver. 
+This document serves as a migration and development guide detailing changes required to convert the Tromp solver to generate solutions to the AION PoW protocol. This document assumes a working knowledge of the Equihash algorithm as well as the Tromp Equihash solver. The reference implementation has been purposely left in a simplified and rather verbose state ensuring each algorithm step is clearly outlined.
+
+# Parameters & Validation
+
+The Equihash algorithm takes two integers N and K where N specifies the width in bits which must XOR to 0 while K specifies the number of steps in which the computation takes place. 
+
+In addition to Equihash algorithm parameters a personalization parameter is added to Blake2b. The personalization parameters ensures the digests computed are unique to AION. Given the same inputs to a non-AION Blake2b algorithm, the digests produced are guaranteed to be different. 
+
+The AION implementation of the Equihash algorithm uses parameters N = 210, K = 9, increasing the computational difficulty of the AION PoW as compared to popular existing Equihash implementations. One of the notable effects of changing to Equihash parameters is increased memory usage; at a minimum the amount of memory has been more than doubled from 144 MB to 300 MB based on some set of experimental parameters though the reference implementation uses over 500 MB. 
