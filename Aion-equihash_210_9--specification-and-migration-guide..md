@@ -46,7 +46,7 @@ Generated hashes are then sorted into buckets based on the first _BUCKBIT_ bits;
 
 ## Digit 1 - Digit 8
 
-Digits 1 through 8 perform largely the same function and are grouped together. At each of these steps, first the next set of hash collisions over the next _RESTBITS_ are found from the previous step. Next, pairs of hashing with colliding RESTBITS are XORed and sorted in buckets determined by the next BUCKBIT bits. The exact bits used at each step are shown in figure 1.
+Digits 1 through 8 perform largely the same function and are grouped together. Each step performs two functions; first all pairs of hashes in each bucket are XORed to calculate the next set of collisions over the next _RESTBITS_. Next, the hashes must be stored in buckets for the following step. In order to calculate the bucket in which to store the hash for the next step, each pair of hashes is XORed, the next bucket ID calculated based on the XOR of the next _BUCKBIT_ bits. Bit usage at each step is shown in figure 1. 
 
 ## Digit 9
 
