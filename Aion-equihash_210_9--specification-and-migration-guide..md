@@ -36,9 +36,19 @@ The Tromp Equihash solver uses a two-stage bucket sort during its solution gener
 
 Following the Tromp solver Equihash solver; the AION solver produces Equihash solutions by processing digests in K+1 steps. These steps may be broken up into 3 primary groups referred to as “Digit X”. 
 
-## Digit 0:
+## Equihash Hash Generation
 
-Digit 0 is responsible for generating the hashes and produce solution indices and to perform the first bucket sort based on the first _BUCKBITS_.
+Digit 0 is responsible for generating the hashes and produce solution indices and to perform the first bucket sort based on the first _BUCKBITS_. 
+
+Input to the Blake2b algorithm is as follows: H(x) = H(BlockHeader) + nonce + X
+
+* H(BlockHeader) - A 32 byte hash of the current blocks block header (excluding nonce and solution) using default Blake2b settings with no personalization values. 
+
+* nonce - a randomly generated 32 byte value
+
+* X - Hash index
+
+## Digit 0:
 
 When generating hashes, a 64 bye hash is generate by the Blake2b hashing algorithm. Next the hashes are split into J byte segments L bytes long where ![equation](http://latex.codecogs.com/gif.latex?J%3D%5Cfrac%7B64%7D%7BL%7D) and ![equation](http://latex.codecogs.com/gif.latex?L%3D%5Cfrac%7BN+7%7D%7B8%7D). ** Calculations are performed using integer division. In the case of N=210 and K=9, generated 64 byte hashes are split into J=2 segments, each segment L=27 bytes long. 
 
@@ -58,7 +68,7 @@ One minor change to the validation procedure is in the final step verifying byte
 
 Each step must process of portion of the hash; _DIGITBITS_ bits long. Due to the asymmetry in processing of the 210,9 parameters, the bits to process in each step must be calculated individually. Figure 1 shows the bits to be processed at each step. The _prevbo_ parameter within the implementation tracks the starting byte to process at each step; thus following figure 1 the appropriate bitshift operations are applied to isolate and XOR _DIGITBITS_ at each step.
 
- ![AION Hash Processing](https://github.com/aionnetwork/aion_miner/blob/master/docs/images/210_9_BitShift.png)**Figure 1**.
+ ![AION Hash Processing](https://github.com/aionnetwork/aion_miner/blob/master/docs/images/210_9_BitShift.png)**Figure 1. Bit shift operations**.
 
 ## Hash Size
 
