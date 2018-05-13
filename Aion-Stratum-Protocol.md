@@ -33,7 +33,7 @@ The miner must then authorize with the following message:
 ```
 {
   “id”: 2,
-  “mining.subscribe”,
+  “mining.authorize”,
   “params”:[
     “workerName”
     “password” (Optional)
